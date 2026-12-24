@@ -69,8 +69,8 @@ CONFIG_PACKAGE_luci-app-uplink-console=m
 EOF
 fi
 make defconfig
-make -j2 package/libjson-c/compile package/liblua/compile package/libubox/compile package/ubus/compile \
-	package/uci/compile package/utils/ucode/compile \
+make -j2 package/libs/libjson-c/compile package/utils/lua/compile package/libs/libubox/compile \
+	package/system/ubus/compile package/system/uci/compile package/utils/ucode/compile \
 	package/luci-app-uplink-console/compile V=s \
 	UPLINK_CONSOLE_SOURCE_DIR="$source_dir"
 find bin/packages -type f -name 'luci-app-uplink-console_*.ipk' -print
