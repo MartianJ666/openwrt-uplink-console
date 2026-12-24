@@ -20,7 +20,8 @@ to the SDK's `openwrt-24.10` branch:
 The resulting architecture-independent package is named
 `luci-app-uplink-console_*_all.ipk` under the SDK's `bin/packages` tree. The
 helper uses the dependency source to register its package metadata in the
-SDK, then builds the console IPK with `wisp-uplink` recorded as an install-time
+SDK, restores the matching OpenWrt ucode package source when absent from the
+SDK, and builds the console IPK with `wisp-uplink` recorded as an install-time
 dependency.
 
 Install `wisp-uplink` first, then install the console IPK and reload LuCI:

@@ -29,6 +29,16 @@ EOF
 ./scripts/feeds install -p packages ucode
 ./scripts/feeds install -p luci luci-base
 
+# SDKs commonly omit core package sources. Restore ucode's matching 24.10
+# package recipe so its target headers are staged before lucihttp is built.
+openwrt_src=$(mktemp -d)
+git clone --depth 1 --filter=blob:none --sparse --branch openwrt-24.10 \
+	https://git.openwrt.org/openwrt/openwrt.git "$openwrt_src"
+git -C "$openwrt_src" sparse-checkout set package/utils/ucode
+mkdir -p package/utils
+cp -R "$openwrt_src/package/utils/ucode" package/utils/ucode
+rm -rf -- "$openwrt_src"
+
 if [ ! -f .config ]; then
 	cat > .config <<'EOF'
 CONFIG_TARGET_x86=y
