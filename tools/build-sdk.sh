@@ -21,6 +21,10 @@ mkdir -p "$sdk_dir/package/wisp-uplink/files"
 cp -R "$wisp_source_dir/files/." "$sdk_dir/package/wisp-uplink/files/"
 
 cd "$sdk_dir"
+cat > feeds.conf <<'EOF'
+src-git packages https://git.openwrt.org/feed/packages.git;openwrt-24.10
+src-git luci https://git.openwrt.org/project/luci.git;openwrt-24.10
+EOF
 ./scripts/feeds update packages luci
 ./scripts/feeds install -p packages ucode
 ./scripts/feeds install -p luci luci-base
@@ -30,6 +34,7 @@ if [ ! -f .config ]; then
 CONFIG_TARGET_x86=y
 CONFIG_TARGET_x86_64=y
 CONFIG_TARGET_x86_64_DEVICE_generic=y
+CONFIG_PACKAGE_ucode=m
 CONFIG_PACKAGE_wisp-uplink=m
 CONFIG_PACKAGE_luci-app-uplink-console=m
 # CONFIG_ALL is not set

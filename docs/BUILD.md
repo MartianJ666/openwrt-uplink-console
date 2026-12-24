@@ -10,7 +10,8 @@
 
 Run the included helper from a Linux shell after unpacking the SDK. It uses
 the sibling `openwrt-wisp-uplink` checkout by default; set
-`WISP_UPLINK_SOURCE_DIR` to override it:
+`WISP_UPLINK_SOURCE_DIR` to override it. It pins the packages and LuCI feeds
+to the SDK's `openwrt-24.10` branch:
 
 ```sh
 ./tools/build-sdk.sh /path/to/openwrt-sdk
