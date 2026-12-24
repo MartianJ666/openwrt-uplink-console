@@ -35,7 +35,8 @@ openwrt_src=$(mktemp -d)
 git clone --depth 1 --filter=blob:none --sparse --branch openwrt-24.10 \
 	https://git.openwrt.org/openwrt/openwrt.git "$openwrt_src"
 git -C "$openwrt_src" sparse-checkout set package/utils/ucode package/libs/libjson-c \
-	package/utils/lua package/libs/libubox package/system/ubus package/system/uci
+	package/utils/lua package/libs/libubox package/libs/libnl-tiny \
+	package/system/ubus package/system/uci
 copy_core_package() {
 	package_path=$1
 	package_source="$openwrt_src/$package_path"
@@ -47,6 +48,7 @@ copy_core_package package/utils/ucode
 copy_core_package package/utils/lua
 copy_core_package package/libs/libjson-c
 copy_core_package package/libs/libubox
+copy_core_package package/libs/libnl-tiny
 copy_core_package package/system/ubus
 copy_core_package package/system/uci
 rm -rf -- "$openwrt_src"
@@ -58,6 +60,7 @@ CONFIG_TARGET_x86_64=y
 CONFIG_TARGET_x86_64_DEVICE_generic=y
 CONFIG_PACKAGE_libjson-c=m
 CONFIG_PACKAGE_liblua=m
+CONFIG_PACKAGE_libnl-tiny=m
 CONFIG_PACKAGE_libubox=m
 CONFIG_PACKAGE_ubus=m
 CONFIG_PACKAGE_libuci=m
@@ -69,7 +72,8 @@ CONFIG_PACKAGE_luci-app-uplink-console=m
 EOF
 fi
 make defconfig
-make -j2 package/libs/libjson-c/compile package/utils/lua/compile package/libs/libubox/compile \
+make -j2 package/libs/libjson-c/compile package/utils/lua/compile package/libs/libnl-tiny/compile \
+	package/libs/libubox/compile \
 	package/system/ubus/compile package/system/uci/compile package/utils/ucode/compile \
 	package/luci-app-uplink-console/compile V=s \
 	UPLINK_CONSOLE_SOURCE_DIR="$source_dir"
