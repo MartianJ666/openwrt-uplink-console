@@ -34,10 +34,14 @@ EOF
 openwrt_src=$(mktemp -d)
 git clone --depth 1 --filter=blob:none --sparse --branch openwrt-24.10 \
 	https://git.openwrt.org/openwrt/openwrt.git "$openwrt_src"
-git -C "$openwrt_src" sparse-checkout set package/utils/ucode package/libs/libjson-c
-mkdir -p package/utils package/libs
+git -C "$openwrt_src" sparse-checkout set package/utils/ucode package/libs/libjson-c \
+	package/libs/libubox package/system/ubus package/system/uci
+mkdir -p package/utils package/libs package/system
 cp -R "$openwrt_src/package/utils/ucode" package/utils/ucode
 cp -R "$openwrt_src/package/libs/libjson-c" package/libs/libjson-c
+cp -R "$openwrt_src/package/libs/libubox" package/libs/libubox
+cp -R "$openwrt_src/package/system/ubus" package/system/ubus
+cp -R "$openwrt_src/package/system/uci" package/system/uci
 rm -rf -- "$openwrt_src"
 
 if [ ! -f .config ]; then
@@ -46,6 +50,9 @@ CONFIG_TARGET_x86=y
 CONFIG_TARGET_x86_64=y
 CONFIG_TARGET_x86_64_DEVICE_generic=y
 CONFIG_PACKAGE_libjson-c=m
+CONFIG_PACKAGE_libubox=m
+CONFIG_PACKAGE_ubus=m
+CONFIG_PACKAGE_libuci=m
 CONFIG_PACKAGE_ucode=m
 CONFIG_PACKAGE_wisp-uplink=m
 CONFIG_PACKAGE_luci-app-uplink-console=m
@@ -54,7 +61,8 @@ CONFIG_PACKAGE_luci-app-uplink-console=m
 EOF
 fi
 make defconfig
-make -j2 package/libjson-c/compile package/utils/ucode/compile \
+make -j2 package/libjson-c/compile package/libubox/compile package/ubus/compile \
+	package/uci/compile package/utils/ucode/compile \
 	package/luci-app-uplink-console/compile V=s \
 	UPLINK_CONSOLE_SOURCE_DIR="$source_dir"
 find bin/packages -type f -name 'luci-app-uplink-console_*.ipk' -print
