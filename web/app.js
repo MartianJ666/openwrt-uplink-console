@@ -100,6 +100,7 @@
     const body = { ssid: $('input-ssid').value.trim(), auth: $('input-auth').value, password, remember: $('remember').checked, hidden: selected?.hidden ?? false, ...(selected?.bssid ? { bssid: selected.bssid } : {}), ...(selected?.frequency_mhz ? { frequency_mhz: selected.frequency_mhz } : {}) };
     $('input-password').value = '';
     if (!body.ssid) { error('Enter a network name.'); return; }
+    if (!body.auth) { error('Choose the network security type.'); return; }
     selected = null; await mutate('/connect', body, 'Connection request sent.');
   });
   $('password-row').hidden = $('input-auth').value === 'open';

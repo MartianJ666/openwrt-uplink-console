@@ -18,7 +18,7 @@ window.UPLINK_CONSOLE_CSRF = '<%=token%>';
     <div id="networks" class="network-list"><p class="muted">Scan to find nearby networks.</p></div>
     <form id="connect-form" class="connect-form" autocomplete="off">
       <label>Network name (SSID)<input id="input-ssid" name="ssid" maxlength="32" required></label>
-      <label>Security<select id="input-auth" name="auth"><option value="" disabled selected>Choose security</option><option value="open">Open</option><option value="wpa-psk">WPA</option><option value="wpa2-psk">WPA2</option><option value="sae">WPA3</option><option value="wpa3-mixed">WPA2/WPA3</option></select></label>
+      <label>Security<select id="input-auth" name="auth" required><option value="" disabled selected>Choose security</option><option value="open">Open</option><option value="wpa-psk">WPA</option><option value="wpa2-psk">WPA2</option><option value="sae">WPA3</option><option value="wpa3-mixed">WPA2/WPA3</option></select></label>
       <label id="password-row">Password<input id="input-password" name="password" type="password" autocomplete="new-password"></label>
       <label class="check"><input id="remember" type="checkbox" checked> Save securely on this router</label><button id="connect" class="button primary" type="submit">Connect</button>
     </form>
