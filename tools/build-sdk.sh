@@ -21,7 +21,8 @@ mkdir -p "$sdk_dir/package/wisp-uplink/files"
 cp -R "$wisp_source_dir/files/." "$sdk_dir/package/wisp-uplink/files/"
 
 cd "$sdk_dir"
-./scripts/feeds update luci
+./scripts/feeds update packages luci
+./scripts/feeds install -p packages ucode
 ./scripts/feeds install -p luci luci-base
 
 if [ ! -f .config ]; then
