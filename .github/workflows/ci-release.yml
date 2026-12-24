@@ -1,0 +1,67 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MartianJ666/openwrt-wisp-uplink
+          ref: v1.0.0
+          path: .deps/openwrt-wisp-uplink
+      - name: Install host tools
+        run: sudo apt-get update && sudo apt-get install -y zstd gawk gettext lua5.1
+      - name: Run source checks
+        run: |
+          python3 -m unittest discover -s tests -v
+          node --check web/app.js
+          luac5.1 -p root/usr/lib/lua/luci/controller/uplink_console.lua
+          sh -n tools/build-sdk.sh
+      - name: Download and verify OpenWrt SDK
+        run: |
+          sdk_file=openwrt-sdk-24.10.8-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
+          curl -fL --retry 3 --connect-timeout 20 -o "$sdk_file" \
+            "https://downloads.openwrt.org/releases/24.10.8/targets/x86/64/$sdk_file"
+          echo 'ac4a0405d2eea821b06f93c14ba13ffa90ad0457648903df7dde02570027ab21  '"$sdk_file" | sha256sum -c -
+          mkdir /tmp/openwrt-sdk
+          tar --zstd -xf "$sdk_file" -C /tmp/openwrt-sdk --strip-components=1
+      - name: Build packages with OpenWrt SDK
+        run: WISP_UPLINK_SOURCE_DIR="$GITHUB_WORKSPACE/.deps/openwrt-wisp-uplink" sh tools/build-sdk.sh /tmp/openwrt-sdk
+      - name: Collect and verify IPK
+        run: |
+          mkdir -p release-assets
+          find /tmp/openwrt-sdk/bin/packages -type f -name 'luci-app-uplink-console_*.ipk' -exec cp '{}' release-assets/ \;
+          test "$(find release-assets -type f -name '*.ipk' | wc -l)" -eq 1
+          python3 tools/verify-ipk.py "$GITHUB_WORKSPACE" release-assets/*.ipk
+          file release-assets/*.ipk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openwrt-uplink-console-ipk
+          path: release-assets/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: openwrt-uplink-console-ipk
+          path: release-assets
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

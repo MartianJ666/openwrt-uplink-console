@@ -1,0 +1,30 @@
+<%+header%>
+<link rel="stylesheet" href="<%=resource%>/uplink-console/app.css">
+<script>
+window.UPLINK_CONSOLE_API = '<%=luci.dispatcher.build_url("admin/network/uplink-console/api")%>';
+window.UPLINK_CONSOLE_CSRF = '<%=token%>';
+</script>
+<main class="uplink-console shell">
+  <header class="topbar"><div><p class="eyebrow">OPENWRT NETWORK</p><h1>Uplink Console</h1></div><button id="refresh" class="button quiet" type="button">Refresh</button></header>
+  <section class="card overview" aria-labelledby="status-title">
+    <div class="card-heading"><div><p class="eyebrow">WIRELESS CLIENT</p><h2 id="status-title">Station uplink</h2></div><span id="state" class="state" data-state="unknown">Loading</span></div>
+    <p id="summary" class="summary">Checking the uplink manager…</p>
+    <dl class="facts"><div><dt>Network</dt><dd id="ssid">—</dd></div><div><dt>Address</dt><dd id="address">—</dd></div><div><dt>Signal</dt><dd id="signal">—</dd></div><div><dt>Security</dt><dd id="auth">—</dd></div></dl>
+    <div id="portal" class="notice" hidden></div><p id="error" class="error" role="status" hidden></p>
+    <div class="actions"><button id="enable" class="button secondary" type="button" disabled>Enable</button><button id="disconnect" class="button secondary" type="button" disabled>Disconnect</button><button id="forget" class="button danger" type="button" disabled>Forget</button></div>
+  </section>
+  <section class="card" aria-labelledby="scan-title">
+    <div class="card-heading"><div><p class="eyebrow">AVAILABLE NETWORKS</p><h2 id="scan-title">Scan and connect</h2></div><button id="scan" class="button quiet" type="button">Scan</button></div>
+    <div id="networks" class="network-list"><p class="muted">Scan to find nearby networks.</p></div>
+    <form id="connect-form" class="connect-form" autocomplete="off">
+      <label>Network name (SSID)<input id="input-ssid" name="ssid" maxlength="32" required></label>
+      <label>Security<select id="input-auth" name="auth"><option value="" disabled selected>Choose security</option><option value="open">Open</option><option value="wpa-psk">WPA</option><option value="wpa2-psk">WPA2</option><option value="sae">WPA3</option><option value="wpa3-mixed">WPA2/WPA3</option></select></label>
+      <label id="password-row">Password<input id="input-password" name="password" type="password" autocomplete="new-password"></label>
+      <label class="check"><input id="remember" type="checkbox" checked> Save securely on this router</label><button id="connect" class="button primary" type="submit">Connect</button>
+    </form>
+  </section>
+  <footer>Station uplink is managed by the installed wisp-uplink service.</footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="<%=resource%>/uplink-console/app.js"></script>
+<%+footer%>

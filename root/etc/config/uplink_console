@@ -1,0 +1,3 @@
+config uplink_console 'main'
+	# Optional local portal-relay URL to show in the console.
+	option portal_url ''
