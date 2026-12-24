@@ -26,7 +26,7 @@ local function run_read(command)
 end
 
 local function run_write(command, payload)
-	local pipe = io.popen(command .. " 2>/dev/null", "w")
+	local pipe = io.popen(command .. " >/dev/null 2>&1", "w")
 	if not pipe then return false end
 	local jsonc = require "luci.jsonc"
 	local wrote = pipe:write(jsonc.stringify(payload))

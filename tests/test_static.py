@@ -38,6 +38,7 @@ class StaticConsoleTests(unittest.TestCase):
         self.assertNotIn("payload.command", controller)
         self.assertIn('post("api")', controller)
         self.assertIn('pipe:write(jsonc.stringify(payload))', controller)
+        self.assertIn('command .. " >/dev/null 2>&1"', controller)
 
     def test_unknown_scan_security_is_never_silently_assumed_open(self):
         js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
