@@ -21,8 +21,7 @@ mkdir -p "$sdk_dir/package/wisp-uplink/files"
 cp -R "$wisp_source_dir/files/." "$sdk_dir/package/wisp-uplink/files/"
 
 cd "$sdk_dir"
-./scripts/feeds update packages luci
-./scripts/feeds install -p packages python3
+./scripts/feeds update luci
 ./scripts/feeds install -p luci luci-base
 
 if [ ! -f .config ]; then
@@ -37,6 +36,6 @@ CONFIG_PACKAGE_luci-app-uplink-console=m
 EOF
 fi
 make defconfig
-make -j2 package/wisp-uplink/compile package/luci-app-uplink-console/compile V=s \
+make -j2 package/luci-app-uplink-console/compile V=s \
 	UPLINK_CONSOLE_SOURCE_DIR="$source_dir"
 find bin/packages -type f -name 'luci-app-uplink-console_*.ipk' -print
