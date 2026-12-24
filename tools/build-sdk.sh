@@ -36,12 +36,18 @@ git clone --depth 1 --filter=blob:none --sparse --branch openwrt-24.10 \
 	https://git.openwrt.org/openwrt/openwrt.git "$openwrt_src"
 git -C "$openwrt_src" sparse-checkout set package/utils/ucode package/libs/libjson-c \
 	package/libs/libubox package/system/ubus package/system/uci
-mkdir -p package/utils package/libs package/system
-cp -R "$openwrt_src/package/utils/ucode" package/utils/ucode
-cp -R "$openwrt_src/package/libs/libjson-c" package/libs/libjson-c
-cp -R "$openwrt_src/package/libs/libubox" package/libs/libubox
-cp -R "$openwrt_src/package/system/ubus" package/system/ubus
-cp -R "$openwrt_src/package/system/uci" package/system/uci
+copy_core_package() {
+	package_path=$1
+	package_source="$openwrt_src/$package_path"
+	package_target="$sdk_dir/$package_path"
+	mkdir -p "$package_target"
+	cp -R "$package_source/." "$package_target/"
+}
+copy_core_package package/utils/ucode
+copy_core_package package/libs/libjson-c
+copy_core_package package/libs/libubox
+copy_core_package package/system/ubus
+copy_core_package package/system/uci
 rm -rf -- "$openwrt_src"
 
 if [ ! -f .config ]; then
