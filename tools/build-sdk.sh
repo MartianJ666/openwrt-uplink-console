@@ -44,6 +44,7 @@ if [ ! -f .config ]; then
 CONFIG_TARGET_x86=y
 CONFIG_TARGET_x86_64=y
 CONFIG_TARGET_x86_64_DEVICE_generic=y
+CONFIG_PACKAGE_libjson-c=m
 CONFIG_PACKAGE_ucode=m
 CONFIG_PACKAGE_wisp-uplink=m
 CONFIG_PACKAGE_luci-app-uplink-console=m
@@ -52,6 +53,7 @@ CONFIG_PACKAGE_luci-app-uplink-console=m
 EOF
 fi
 make defconfig
-make -j2 package/utils/ucode/compile package/luci-app-uplink-console/compile V=s \
+make -j2 package/libs/libjson-c/compile package/utils/ucode/compile \
+	package/luci-app-uplink-console/compile V=s \
 	UPLINK_CONSOLE_SOURCE_DIR="$source_dir"
 find bin/packages -type f -name 'luci-app-uplink-console_*.ipk' -print
